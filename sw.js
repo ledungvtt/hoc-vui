@@ -1,12 +1,15 @@
 /* Cho app chạy được khi mất mạng: có mạng thì lấy bản mới nhất, mất mạng thì dùng bản đã lưu.
  * Khi thêm file dữ liệu mới (VD: data/toan.js), nhớ thêm tên file vào danh sách CORE. */
-const CACHE = 'hoc-vui-lop1-v1';
+const CACHE = 'hoc-vui-lop1-v2';
 const CORE = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './data/bai-hoc.js',
+  './data/toan.js',
+  './data/tieng-viet.js',
+  './data/tieng-anh.js',
   './manifest.webmanifest',
   './icons/icon-180.png',
   './icons/icon-512.png'

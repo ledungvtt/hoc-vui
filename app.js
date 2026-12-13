@@ -120,7 +120,7 @@
     } else {
       const list = (c.options || []).map(v => ({ v: String(v), label: String(v), right: String(v) === String(c.answer) }));
       c.opts = c.keepOrder ? list : shuffle(list);
-      c.answerText = String(c.answer);
+      c.answerText = c.answerName || String(c.answer);
     }
     return c;
   }
@@ -163,7 +163,7 @@
       const f = findQuestion(id);
       const m = data.mistakes[id];
       const useTwin = f.q.twin && m.wrongDay !== tk;
-      const base = useTwin ? Object.assign({ id, type: f.q.type }, f.q.twin) : f.q;
+      const base = useTwin ? Object.assign({ type: f.q.type }, f.q.twin, { id }) : f.q;
       return { qid: id, sid: f.s.id, lid: f.l.id, q: prepQuestion(base), st: newQState() };
     });
     ui.quiz = { mode: 'review', items, idx: 0, ok: 0, remembered: 0 };
@@ -321,8 +321,9 @@
         let cls = 'opt';
         if (st.wrong.includes(i)) cls += ' wrong';
         if (st.done && o.right) cls += ' right';
-        if (/^\p{Extended_Pictographic}/u.test(o.label) && o.label.length <= 4) cls += ' emoji';
-        return '<button class="' + cls + '" data-act="choose" data-i="' + i + '"' + (st.done || st.wrong.includes(i) ? ' disabled' : '') + '>' + esc(o.label) + '</button>';
+        if (q.rawOptions) cls += ' pic';
+        else if (/^\p{Extended_Pictographic}/u.test(o.label) && o.label.length <= 4) cls += ' emoji';
+        return '<button class="' + cls + '" data-act="choose" data-i="' + i + '"' + (st.done || st.wrong.includes(i) ? ' disabled' : '') + '>' + (q.rawOptions ? o.label : esc(o.label)) + '</button>';
       }).join('') + '</div>';
     }
     const feedback = st.msg ? '<div class="feedback ' + st.msgType + '">' + (st.msgType === 'ok' ? '🌟 ' : st.msgType === 'warn' ? '🤔 ' : '💡 ') + esc(st.msg) +
@@ -429,7 +430,7 @@
     const mRows = ids.slice(ui.mPage * PAGE_SIZE, ui.mPage * PAGE_SIZE + PAGE_SIZE).map(id => {
       const f = findQuestion(id); const m = data.mistakes[id];
       return '<li><b>' + esc(f.s.name) + ' — ' + esc(f.l.title) + '</b><br>' + esc(plain(f.q.prompt)) + (f.q.listen ? ' (nghe: ' + esc(f.q.listen) + ')' : '') + (f.q.picture ? ' ' + f.q.picture : '') +
-        '<br><span class="muted">Đáp án: ' + esc(f.q.type === 'truefalse' ? (f.q.answer ? 'Đúng' : 'Sai') : f.q.answer) + ' • sai ' + m.count + ' lần • lần cuối ' + viDate(m.wrongDay) + '</span></li>';
+        '<br><span class="muted">Đáp án: ' + esc(f.q.type === 'truefalse' ? (f.q.answer ? 'Đúng' : 'Sai') : (f.q.answerName || f.q.answer)) + ' • sai ' + m.count + ' lần • lần cuối ' + viDate(m.wrongDay) + '</span></li>';
     }).join('');
     const rate = data.settings.rate;
     return '<header class="top bar" style="--c:#6c757d"><button class="back" data-act="home">← Về</button><div class="bar-title">👨‍👩‍👧 Góc bố mẹ</div><button class="back" data-act="lock">🔒</button></header>' +

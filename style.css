@@ -78,7 +78,7 @@ button:disabled { cursor: default; }
 .dot.g { background: var(--ok); }
 .dot.r { background: var(--warn); }
 .q-card { background: var(--card); border-radius: var(--radius); padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.07); }
-.q-pic { font-size: 52px; line-height: 1.25; letter-spacing: 4px; word-break: break-word; margin-bottom: 6px; }
+.q-pic { font-size: 44px; line-height: 1.25; letter-spacing: 3px; word-break: break-word; margin-bottom: 6px; }
 .q-pic svg { max-width: 100%; height: auto; }
 .q-prompt { font-size: 25px; font-weight: 800; margin: 6px 0 10px; }
 .speak-btn { background: #e9f5ff; color: #1d4ed8; border-radius: 999px; min-height: 52px; padding: 0 22px; font-size: 19px; font-weight: 800; }
@@ -88,6 +88,9 @@ button:disabled { cursor: default; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .opt { min-height: 84px; border-radius: var(--radius); background: var(--card); font-size: 30px; font-weight: 800; border: 3px solid #e6dcc3; padding: 8px; transition: opacity .2s; }
 .opt.emoji { font-size: 52px; min-height: 104px; }
+.opt.pic { min-height: 104px; display: flex; align-items: center; justify-content: center; }
+.opt.pic svg { width: 64px; height: 64px; }
+.q-pic .shp { width: 48px; height: 48px; vertical-align: middle; margin: 2px; }
 .opt:active { transform: scale(.96); }
 .opt.wrong { background: #fde2dc; border-color: var(--bad); opacity: .6; }
 .opt.right { background: #d8f3ee; border-color: var(--ok); animation: pop .35s ease; }
