@@ -2,7 +2,7 @@
  "app": "hoc-vui-lop-1",
  "data": {
   "resetAt": 0,
-  "starsTotal": 9,
+  "starsTotal": 12,
   "results": {
    "tv-t14": {
     "attempts": 2,
@@ -21,6 +21,14 @@
     "stars": 2
    },
    "tv-t3": {
+    "attempts": 1,
+    "best": 100,
+    "last": 100,
+    "lastDay": "2026-12-14",
+    "passed": true,
+    "stars": 3
+   },
+   "tv-t4": {
     "attempts": 1,
     "best": 100,
     "last": 100,
@@ -68,9 +76,9 @@
   },
   "days": {
    "2026-12-14": {
-    "ok": 24,
-    "q": 30,
-    "sec": 220
+    "ok": 30,
+    "q": 36,
+    "sec": 250
    }
   },
   "log": [
@@ -78,7 +86,8 @@
    "19:18 14/12 — Tiếng Việt — Tuần 14: ong, ông, ung, ưng, iêc, iên, iêp, iêng, iêm, yên, iêt, iêu, yêu: 4/6 câu đúng ngay (1 sao)",
    "19:19 14/12 — Tiếng Việt — Tuần 14: ong, ông, ung, ưng, iêc, iên, iêp, iêng, iêm, yên, iêt, iêu, yêu: 5/6 câu đúng ngay (2 sao)",
    "19:19 14/12 — Tiếng Việt — Tuần 2: a, b, c, e, ê: 5/6 câu đúng ngay (2 sao)",
-   "19:21 14/12 — Tiếng Việt — Tuần 3: o, ô, d, đ, ơ: 6/6 câu đúng ngay (3 sao)"
+   "19:21 14/12 — Tiếng Việt — Tuần 3: o, ô, d, đ, ơ: 6/6 câu đúng ngay (3 sao)",
+   "19:21 14/12 — Tiếng Việt — Tuần 4: i, k, h, l, u, ư, ch, kh: 6/6 câu đúng ngay (3 sao)"
   ]
  }
 }
