@@ -36,7 +36,7 @@
       resetAt: Number(p.resetAt) || 0,
       days: p.days || {},
       log: Array.isArray(p.log) ? p.log.slice(-200) : [],
-      settings: Object.assign({ name: '', autoRead: true, rate: 0.9, pin: '' }, p.settings || {})
+      settings: Object.assign({ name: '', readAloud: false, rate: 0.9, pin: '' }, p.settings || {})
     };
   }
   function load() {
@@ -135,7 +135,7 @@
     render();
     window.scrollTo(0, 0);
     const it = ui.quiz.items[ui.quiz.idx];
-    if (data.settings.autoRead || it.q.listen) speakQuestion(it);
+    if (data.settings.readAloud) speakQuestion(it);
   }
 
   /* ---------- Bắt đầu bài / ôn lại ---------- */
@@ -360,7 +360,7 @@
       '<main class="pad quiz"><div class="dots">' + dots + '</div>' +
       '<div class="q-card">' +
       (q.picture ? '<div class="q-pic">' + q.picture + '</div>' : '') +
-      (q.listen ? '<button class="listen-btn" data-act="say">🔊<span>Bấm để nghe lại</span></button>' : '') +
+      (q.listen ? '<button class="listen-btn" data-act="say">🔊<span>Bấm để nghe</span></button>' : '') +
       '<div class="q-prompt">' + q.prompt + '</div>' +
       (!q.listen ? '<button class="speak-btn" data-act="say">🔊 Nghe đọc đề</button>' : '') +
       '</div>' + answers + feedback +
@@ -471,7 +471,7 @@
       '<details><summary>📋 Báo cáo gửi trợ lý</summary><p class="note">Bấm sao chép rồi dán vào khung chat với trợ lý.</p><textarea id="reportBox" readonly>' + esc(buildReport()) + '</textarea><button class="big-btn soft" data-act="copy">📋 Sao chép báo cáo</button></details>' +
       '<details><summary>⚙️ Cài đặt</summary>' +
       '<label class="field">Tên gọi của con (chỉ lưu trên điện thoại này)<input id="setName" type="text" maxlength="20" autocomplete="off" value="' + esc(data.settings.name) + '" placeholder="VD: Bé Na"></label>' +
-      '<label class="field row"><input id="setAuto" type="checkbox"' + (data.settings.autoRead ? ' checked' : '') + '> Tự đọc đề khi sang câu mới</label>' +
+      '<label class="field row"><input id="setAuto" type="checkbox"' + (data.settings.readAloud ? ' checked' : '') + '> Tự đọc đề khi sang câu mới</label>' +
       '<label class="field">Tốc độ đọc<select id="setRate"><option value="0.75"' + (rate == 0.75 ? ' selected' : '') + '>Chậm</option><option value="0.9"' + (rate == 0.9 ? ' selected' : '') + '>Vừa</option><option value="1"' + (rate == 1 ? ' selected' : '') + '>Bình thường</option></select></label>' +
       '<button class="big-btn soft" data-act="test-voice">🔊 Thử giọng đọc</button>' +
       '<button class="big-btn soft" data-act="change-pin">🔑 Đổi mã PIN</button></details>' +
@@ -611,7 +611,7 @@
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'setName') { data.settings.name = t.value.trim().slice(0, 20); save(); }
-    else if (t.id === 'setAuto') { data.settings.autoRead = t.checked; save(); }
+    else if (t.id === 'setAuto') { data.settings.readAloud = t.checked; save(); }
     else if (t.id === 'setRate') { data.settings.rate = Number(t.value) || 0.9; save(); }
   });
 

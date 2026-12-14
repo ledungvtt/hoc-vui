@@ -4,7 +4,7 @@
 (function () {
   const { c } = window.Q;
   /* W: nhìn hình + nghe từ → chọn chữ ghi đúng (luyện đọc, phân biệt dấu thanh) */
-  const W = (id, pic, word, others, x) => c(id, 'Chọn chữ đúng với hình.', pic, [word].concat(others), word, 'Đây là: ' + word + '.',
+  const W = (id, pic, word, others, x) => c(id, pic ? 'Chọn chữ đúng với hình.' : 'Bấm loa, nghe rồi chọn chữ đúng.', pic, [word].concat(others), word, 'Đây là: ' + word + '.',
     Object.assign({ speak: word + '. Con chọn chữ ' + word + ' nhé.' }, x));
   /* D: tiếng bắt đầu bằng chữ nào (âm đầu) */
   const D = (id, word, pic, opts, ans, x) => c(id, 'Tiếng “' + word + '” bắt đầu bằng chữ nào?', pic, opts, ans, 'Tiếng ' + word + ' bắt đầu bằng chữ ' + ans + '.',
@@ -16,7 +16,7 @@
   const F = (id, gap, pic, opts, ans, full, x) => c(id, gap, pic, opts, ans, full,
     Object.assign({ speak: 'Chọn tiếng còn thiếu. ' + gap.replace('...', ', chỗ trống, ') }, x));
   /* T: chữ nào viết đúng chính tả */
-  const T = (id, pic, right, wrong, rule, x) => c(id, 'Chữ nào viết đúng?', pic, [right, wrong], right, rule,
+  const T = (id, pic, right, wrong, rule, x) => c(id, pic ? 'Chữ nào viết đúng?' : 'Bấm loa nghe. Chữ nào viết đúng?', pic, [right, wrong], right, rule,
     Object.assign({ speak: pic ? 'Chữ nào viết đúng?' : 'Chữ nào viết đúng: ' + right + '?' }, x));
   /* H: tiếng nào có âm / vần đã cho */
   const H = (id, what, opts, ans, x) => c(id, 'Tiếng nào có ' + what + '?', '', opts, ans, 'Tiếng ' + ans + ' có ' + what + '.',
