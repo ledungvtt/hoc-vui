@@ -33,6 +33,7 @@
       results: p.results || {},
       mistakes: p.mistakes || {},
       starsTotal: Number(p.starsTotal) || 0,
+      resetAt: Number(p.resetAt) || 0,
       days: p.days || {},
       log: Array.isArray(p.log) ? p.log.slice(-200) : [],
       settings: Object.assign({ name: '', autoRead: true, rate: 0.9, pin: '' }, p.settings || {})
@@ -239,6 +240,32 @@
     ui.view = 'result';
     render();
     window.scrollTo(0, 0);
+    syncNow();
+  }
+
+  /* ---------- Đồng bộ GitHub (xem sync.js) ---------- */
+  const SYNC = window.LOP1_SYNC;
+  const syncState = { busy: false, again: false, msg: '' };
+  async function syncNow(manual) {
+    if (!SYNC) return;
+    if (syncState.busy) { syncState.again = true; return; }
+    syncState.busy = true;
+    if (manual) { syncState.msg = 'Đang đồng bộ…'; render(); }
+    let changed = false;
+    try {
+      const how = await SYNC.sync(() => data, m => {
+        const next = normalize(Object.assign({}, m, { settings: data.settings }));
+        if (JSON.stringify(SYNC.clean(data)) !== JSON.stringify(m)) { data = next; changed = true; save(); }
+      });
+      const d = new Date();
+      syncState.msg = (how === 'sent' ? 'Đã đồng bộ' : 'Đã tải kết quả về') + ' lúc ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + '.';
+    } catch (e) {
+      syncState.msg = e && e.status ? e.message : 'Chưa có mạng, sẽ đồng bộ sau.';
+    }
+    syncState.busy = false;
+    /* Không vẽ lại khi con đang làm bài */
+    if (manual || (changed && (ui.view === 'home' || ui.view === 'subject'))) render();
+    if (syncState.again) { syncState.again = false; syncNow(); }
   }
 
   /* ---------- Giao diện: trang chính ---------- */
@@ -448,6 +475,13 @@
       '<label class="field">Tốc độ đọc<select id="setRate"><option value="0.75"' + (rate == 0.75 ? ' selected' : '') + '>Chậm</option><option value="0.9"' + (rate == 0.9 ? ' selected' : '') + '>Vừa</option><option value="1"' + (rate == 1 ? ' selected' : '') + '>Bình thường</option></select></label>' +
       '<button class="big-btn soft" data-act="test-voice">🔊 Thử giọng đọc</button>' +
       '<button class="big-btn soft" data-act="change-pin">🔑 Đổi mã PIN</button></details>' +
+      (SYNC ? '<details' + (ui.syncOpen ? ' open' : '') + '><summary>☁️ Đồng bộ GitHub</summary>' +
+        '<p class="note">' + (SYNC.token() ? 'Máy này <b>đang gửi</b> kết quả học lên mạng.' : 'Máy này <b>chỉ xem</b> được kết quả trên mạng. Nhập mã để gửi kết quả của máy này lên.') + ' Kết quả trên mạng là công khai, không có tên con.</p>' +
+        (syncState.msg ? '<p class="note"><b>' + esc(syncState.msg) + '</b></p>' : '') +
+        '<button class="big-btn soft" data-act="sync">🔄 Đồng bộ ngay</button>' +
+        (SYNC.token() ? '<button class="big-btn soft" data-act="token-clear">Gỡ mã khỏi máy này</button>'
+          : '<label class="field">Mã đồng bộ (bố mẹ tự dán)<input id="setToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="big-btn soft" data-act="token-save">💾 Lưu mã</button>') +
+        '</details>' : '') +
       '<details><summary>💾 Sao lưu</summary><p class="note">Nên sao lưu mỗi tuần. File sao lưu không có ảnh, chỉ có kết quả học.</p>' +
       '<button class="big-btn soft" data-act="export">⬇️ Lưu file sao lưu</button><button class="big-btn soft" data-act="import">⬆️ Khôi phục từ file</button>' +
       '<button class="big-btn danger" data-act="reset">🗑️ Xóa toàn bộ kết quả học</button></details>' +
@@ -500,8 +534,9 @@
         if (!obj || obj.app !== 'hoc-vui-lop-1' || !obj.data) throw new Error('bad');
         if (!confirm('Khôi phục sẽ thay toàn bộ kết quả hiện tại bằng file sao lưu. Tiếp tục?')) return;
         const pin = data.settings.pin;
-        data = normalize(obj.data); data.settings.pin = pin; save();
+        data = normalize(obj.data); data.settings.pin = pin; data.resetAt = Date.now(); save();
         ui.toast = 'Đã khôi phục từ file sao lưu.';
+        syncNow();
       } catch (err) { ui.toast = 'File không đúng định dạng sao lưu của app này.'; }
       render();
     };
@@ -558,8 +593,18 @@
       case 'import': document.getElementById('importFile').click(); break;
       case 'reset':
         if (confirm('Xóa toàn bộ kết quả học, sao và câu sai? Không lấy lại được (trừ khi có file sao lưu).') && confirm('Bố mẹ chắc chắn muốn xóa?')) {
-          const s = data.settings; data = normalize({}); data.settings = s; save(); ui.toast = 'Đã xóa toàn bộ kết quả học.'; render();
+          const s = data.settings; data = normalize({}); data.settings = s; data.resetAt = Date.now(); save(); ui.toast = 'Đã xóa toàn bộ kết quả học.'; render();
+          syncNow();
         }
+        break;
+      case 'sync': ui.syncOpen = true; syncNow(true); break;
+      case 'token-save': {
+        const box = document.getElementById('setToken'); const v = box ? box.value.trim() : '';
+        if (v) { SYNC.setToken(v); ui.syncOpen = true; syncNow(true); }
+        break;
+      }
+      case 'token-clear':
+        if (confirm('Gỡ mã đồng bộ khỏi máy này?')) { SYNC.setToken(''); syncState.msg = ''; ui.syncOpen = true; render(); }
         break;
     }
   });
@@ -581,4 +626,11 @@
   }
 
   render();
+
+  /* Đồng bộ khi mở app, khi quay lại/rời app và khi có mạng lại (chỉ chạy trên bản trên mạng) */
+  if (location.protocol === 'https:') {
+    syncNow();
+    document.addEventListener('visibilitychange', () => syncNow());
+    window.addEventListener('online', () => syncNow());
+  }
 })();
