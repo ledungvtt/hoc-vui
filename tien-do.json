@@ -1,1 +1,43 @@
-{"app":"hoc-vui-lop-1","data":{}}
+{
+ "app": "hoc-vui-lop-1",
+ "data": {
+  "resetAt": 0,
+  "starsTotal": 1,
+  "results": {
+   "tv-t2": {
+    "attempts": 1,
+    "best": 67,
+    "last": 67,
+    "lastDay": "2026-12-14",
+    "passed": false,
+    "stars": 1
+   }
+  },
+  "mistakes": {
+   "tv-t2-q4": {
+    "count": 1,
+    "lid": "tv-t2",
+    "sid": "tieng-viet",
+    "status": "red",
+    "wrongDay": "2026-12-14"
+   },
+   "tv-t2-q7": {
+    "count": 1,
+    "lid": "tv-t2",
+    "sid": "tieng-viet",
+    "status": "red",
+    "wrongDay": "2026-12-14"
+   }
+  },
+  "days": {
+   "2026-12-14": {
+    "ok": 4,
+    "q": 6,
+    "sec": 60
+   }
+  },
+  "log": [
+   "19:17 14/12 — Tiếng Việt — Tuần 2: a, b, c, e, ê: 4/6 câu đúng ngay (1 sao)"
+  ]
+ }
+}
