@@ -70,6 +70,20 @@
    }
   },
   "mistakes": {
+   "tv-t10-q1": {
+    "count": 1,
+    "lid": "tv-t10",
+    "sid": "tieng-viet",
+    "status": "red",
+    "wrongDay": "2026-12-14"
+   },
+   "tv-t10-q11": {
+    "count": 1,
+    "lid": "tv-t10",
+    "sid": "tieng-viet",
+    "status": "red",
+    "wrongDay": "2026-12-14"
+   },
    "tv-t12-q8": {
     "count": 1,
     "lid": "tv-t12",
@@ -129,9 +143,9 @@
   },
   "days": {
    "2026-12-14": {
-    "ok": 59,
-    "q": 69,
-    "sec": 590
+    "ok": 60,
+    "q": 72,
+    "sec": 615
    }
   },
   "log": [
