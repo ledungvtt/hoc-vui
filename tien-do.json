@@ -2,7 +2,7 @@
  "app": "hoc-vui-lop-1",
  "data": {
   "resetAt": 0,
-  "starsTotal": 21,
+  "starsTotal": 24,
   "results": {
    "tv-t11": {
     "attempts": 1,
@@ -53,6 +53,14 @@
     "stars": 3
    },
    "tv-t4": {
+    "attempts": 1,
+    "best": 100,
+    "last": 100,
+    "lastDay": "2026-12-14",
+    "passed": true,
+    "stars": 3
+   },
+   "tv-t5": {
     "attempts": 1,
     "best": 100,
     "last": 100,
@@ -121,9 +129,9 @@
   },
   "days": {
    "2026-12-14": {
-    "ok": 53,
-    "q": 63,
-    "sec": 535
+    "ok": 59,
+    "q": 69,
+    "sec": 590
    }
   },
   "log": [
@@ -136,7 +144,8 @@
    "19:33 14/12 — Tiếng Việt — Tuần 13: ep, êp, ip, up, anh, ênh, inh, ach, êch, ich, ang, ăng, âng: 4/6 câu đúng ngay (1 sao)",
    "19:34 14/12 — Tiếng Việt — Tuần 13: ep, êp, ip, up, anh, ênh, inh, ach, êch, ich, ang, ăng, âng: 6/6 câu đúng ngay (3 sao)",
    "19:35 14/12 — Tiếng Việt — Tuần 12: et, êt, it, ut, ưt, ap, ăp, âp, op, ôp, ơp: 5/6 câu đúng ngay (2 sao)",
-   "19:36 14/12 — Tiếng Việt — Tuần 11: ac, ăc, âc, oc, ôc, uc, ưc, at, ăt, ât, ot, ôt, ơt: 6/6 câu đúng ngay (3 sao)"
+   "19:36 14/12 — Tiếng Việt — Tuần 11: ac, ăc, âc, oc, ôc, uc, ưc, at, ăt, ât, ot, ôt, ơt: 6/6 câu đúng ngay (3 sao)",
+   "19:37 14/12 — Tiếng Việt — Tuần 5: m, n, g, gi, gh, nh, ng, ngh: 6/6 câu đúng ngay (3 sao)"
   ]
  }
 }
